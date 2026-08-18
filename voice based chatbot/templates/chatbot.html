@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>College Enquiry Chatbot</title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            font-family: Arial, Helvetica, sans-serif;
+
+            background: #eef6fd;
+
+            min-height: 100vh;
+        }
+
+
+        /* =====================================
+           NAVBAR
+        ===================================== */
+
+        .navbar {
+
+            height: 70px;
+
+            background: #343a40;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 7%;
+        }
+
+
+        .logo {
+
+            color: white;
+
+            font-size: 19px;
+
+            font-weight: bold;
+        }
+
+
+        .nav-links {
+
+            display: flex;
+
+            gap: 28px;
+        }
+
+
+        .nav-links a {
+
+            color: #c7c7c7;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            font-weight: bold;
+        }
+
+
+        .nav-links a:hover {
+
+            color: white;
+        }
+
+
+        /* =====================================
+           MAIN CONTAINER
+        ===================================== */
+
+        .main-container {
+
+            width: 900px;
+
+            max-width: 95%;
+
+            margin: 30px auto;
+
+            background: #202b35;
+
+            border-radius: 7px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 3px 15px
+                rgba(0,0,0,0.25);
+        }
+
+
+        /* =====================================
+           HEADER
+        ===================================== */
+
+        .chat-header {
+
+            min-height: 95px;
+
+            padding: 20px 30px;
+
+            background: #1c2730;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+        }
+
+
+        .chat-header h1 {
+
+            color: white;
+
+            font-size: 21px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .chat-header p {
+
+            color: #9ca8b2;
+
+            font-size: 14px;
+        }
+
+
+        .robot {
+
+            font-size: 45px;
+        }
+
+
+        /* =====================================
+           CHAT AREA
+        ===================================== */
+
+        #chat-box {
+
+            height: 420px;
+
+            overflow-y: auto;
+
+            background: #edf5fb;
+
+            padding: 25px;
+        }
+
+
+        /* =====================================
+           BOT MESSAGE
+        ===================================== */
+
+        .bot-message {
+
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 12px;
+
+            margin-bottom: 20px;
+
+            max-width: 80%;
+        }
+
+
+        .bot-icon {
+
+            width: 40px;
+
+            height: 40px;
+
+            background: #2f80ed;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            flex-shrink: 0;
+
+            font-size: 20px;
+        }
+
+
+        .bot-text {
+
+            background: white;
+
+            color: #222;
+
+            padding: 14px 17px;
+
+            border-radius: 10px;
+
+            box-shadow:
+                0 1px 4px
+                rgba(0,0,0,0.15);
+
+            line-height: 1.5;
+
+            font-size: 14px;
+        }
+
+
+        /* =====================================
+           USER MESSAGE
+        ===================================== */
+
+        .user-message {
+
+            display: flex;
+
+            justify-content: flex-end;
+
+            margin-bottom: 20px;
+        }
+
+
+        .user-text {
+
+            background: #2f80ed;
+
+            color: white;
+
+            padding: 13px 17px;
+
+            border-radius: 10px;
+
+            max-width: 70%;
+
+            line-height: 1.5;
+
+            font-size: 14px;
+        }
+
+
+        /* =====================================
+           VOICE AREA
+        ===================================== */
+
+        .voice-area {
+
+            background: #202b35;
+
+            padding: 18px;
+
+            text-align: center;
+        }
+
+
+        .mic-button {
+
+            width: 65px;
+
+            height: 65px;
+
+            border-radius: 50%;
+
+            border: none;
+
+            background: #2f80ed;
+
+            color: white;
+
+            font-size: 27px;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+
+        .mic-button:hover {
+
+            background: #1769d0;
+
+            transform: scale(1.05);
+        }
+
+
+        .mic-button.listening {
+
+            background: #e74c3c;
+
+            animation: pulse 1s infinite;
+        }
+
+
+        @keyframes pulse {
+
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.12);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+
+        }
+
+
+        #voice-status {
+
+            color: #aab4bd;
+
+            font-size: 13px;
+
+            margin-top: 8px;
+        }
+
+
+        /* =====================================
+           TEXT INPUT
+        ===================================== */
+
+        .input-area {
+
+            background: #202b35;
+
+            display: flex;
+
+            gap: 10px;
+
+            padding: 0 20px 20px;
+        }
+
+
+        #question {
+
+            flex: 1;
+
+            height: 45px;
+
+            border: none;
+
+            outline: none;
+
+            border-radius: 4px;
+
+            padding: 0 15px;
+
+            font-size: 14px;
+        }
+
+
+        .send-button {
+
+            width: 100px;
+
+            border: none;
+
+            border-radius: 4px;
+
+            background: #2f80ed;
+
+            color: white;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+
+        .send-button:hover {
+
+            background: #1769d0;
+        }
+
+
+        /* =====================================
+           QUICK QUESTIONS
+        ===================================== */
+
+        .quick-questions {
+
+            background: #202b35;
+
+            padding: 0 20px 20px;
+
+            display: flex;
+
+            gap: 8px;
+
+            flex-wrap: wrap;
+        }
+
+
+        .quick-button {
+
+            border: 1px solid #596570;
+
+            background: transparent;
+
+            color: #d4d9dd;
+
+            border-radius: 20px;
+
+            padding: 7px 13px;
+
+            cursor: pointer;
+
+            font-size: 12px;
+        }
+
+
+        .quick-button:hover {
+
+            background: #2f80ed;
+
+            border-color: #2f80ed;
+
+            color: white;
+        }
+
+
+        /* =====================================
+           MOBILE
+        ===================================== */
+
+        @media(max-width: 600px) {
+
+            .navbar {
+
+                padding: 0 20px;
+            }
+
+
+            .logo {
+
+                font-size: 13px;
+            }
+
+
+            .nav-links {
+
+                gap: 10px;
+            }
+
+
+            .main-container {
+
+                width: 95%;
+
+                margin: 15px auto;
+            }
+
+
+            #chat-box {
+
+                height: 400px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================
+         NAVBAR
+    ===================================== -->
+
+    <nav class="navbar">
+
+
+        <div class="logo">
+
+            🤖 COLLEGE ENQUIRY CHATBOT
+
+        </div>
+
+
+        <div class="nav-links">
+
+            <a href="/chatbot">
+                CHAT
+            </a>
+
+
+            <a href="/logout">
+                LOG OUT
+            </a>
+
+        </div>
+
+
+    </nav>
+
+
+
+    <!-- =====================================
+         CHATBOT
+    ===================================== -->
+
+    <div class="main-container">
+
+
+        <!-- HEADER -->
+
+        <div class="chat-header">
+
+
+            <div>
+
+                <h1>
+                    COLLEGE ENQUIRY CHATBOT
+                </h1>
+
+                <p>
+                    Welcome, {{ name }}! Ask me anything about the college.
+                </p>
+
+            </div>
+
+
+            <div class="robot">
+                🤖
+            </div>
+
+
+        </div>
+
+
+
+        <!-- CHAT BOX -->
+
+        <div id="chat-box">
+
+
+            <!-- INITIAL BOT MESSAGE -->
+
+            <div class="bot-message">
+
+
+                <div class="bot-icon">
+                    🤖
+                </div>
+
+
+                <div class="bot-text">
+
+                    Hello {{ name }}! 👋
+
+                    <br><br>
+
+                    Welcome to the College Enquiry Chatbot.
+
+                    <br><br>
+
+                    I can help you with:
+
+                    <br>
+
+                    • Admissions
+                    <br>
+
+                    • Courses
+                    <br>
+
+                    • Fees
+                    <br>
+
+                    • Departments
+                    <br>
+
+                    • Hostel
+                    <br>
+
+                    • Placements
+                    <br>
+
+                    • Library
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- VOICE -->
+
+        <div class="voice-area">
+
+
+            <button
+                id="mic-button"
+                class="mic-button"
+                onclick="startListening()">
+
+                🎤
+
+            </button>
+
+
+            <p id="voice-status">
+
+                Click the microphone and speak
+
+            </p>
+
+
+        </div>
+
+
+
+        <!-- TEXT INPUT -->
+
+        <div class="input-area">
+
+
+            <input
+                type="text"
+                id="question"
+                placeholder="Type your question here...">
+
+
+            <button
+                class="send-button"
+                onclick="sendQuestion()">
+
+                SEND
+
+            </button>
+
+
+        </div>
+
+
+
+        <!-- QUICK QUESTIONS -->
+
+        <div class="quick-questions">
+
+
+            <button
+                class="quick-button"
+                onclick="quickQuestion('What courses are available?')">
+
+                Courses
+
+            </button>
+
+
+            <button
+                class="quick-button"
+                onclick="quickQuestion('What are the admission details?')">
+
+                Admissions
+
+            </button>
+
+
+            <button
+                class="quick-button"
+                onclick="quickQuestion('What are the fees?')">
+
+                Fees
+
+            </button>
+
+
+            <button
+                class="quick-button"
+                onclick="quickQuestion('Is hostel available?')">
+
+                Hostel
+
+            </button>
+
+
+            <button
+                class="quick-button"
+                onclick="quickQuestion('Tell me about placements')">
+
+                Placements
+
+            </button>
+
+
+            <button
+                class="quick-button"
+                onclick="quickQuestion('Tell me about the library')">
+
+                Library
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =====================================
+         JAVASCRIPT
+    ===================================== -->
+
+    <script>
+
+
+        let recognition;
+
+        let isListening = false;
+
+
+
+        /* ====================================
+           SPEECH RECOGNITION
+        ==================================== */
+
+
+        if ("webkitSpeechRecognition" in window) {
+
+            recognition =
+                new webkitSpeechRecognition();
+
+        }
+
+        else if ("SpeechRecognition" in window) {
+
+            recognition =
+                new SpeechRecognition();
+
+        }
+
+
+
+        if (recognition) {
+
+
+            recognition.continuous = false;
+
+            recognition.interimResults = false;
+
+            recognition.lang = "en-IN";
+
+
+            recognition.onstart = function() {
+
+                isListening = true;
+
+
+                document
+                    .getElementById("mic-button")
+                    .classList.add("listening");
+
+
+                document
+                    .getElementById("voice-status")
+                    .innerText =
+                    "Listening... Speak now 🎤";
+
+            };
+
+
+            recognition.onresult = function(event) {
+
+
+                const text =
+                    event.results[0][0].transcript;
+
+
+                document
+                    .getElementById("question")
+                    .value = text;
+
+
+                document
+                    .getElementById("voice-status")
+                    .innerText =
+                    "Question received";
+
+
+                sendQuestion();
+
+            };
+
+
+            recognition.onerror = function(event) {
+
+                console.log(event.error);
+
+                stopListening();
+
+
+                document
+                    .getElementById("voice-status")
+                    .innerText =
+                    "Could not understand. Please try again.";
+
+            };
+
+
+            recognition.onend = function() {
+
+                stopListening();
+
+            };
+
+        }
+
+
+
+        /* ====================================
+           START LISTENING
+        ==================================== */
+
+
+        function startListening() {
+
+
+            if (!recognition) {
+
+                alert(
+                    "Speech recognition is not supported in this browser."
+                );
+
+                return;
+
+            }
+
+
+            if (!isListening) {
+
+                recognition.start();
+
+            }
+
+        }
+
+
+
+        /* ====================================
+           STOP LISTENING
+        ==================================== */
+
+
+        function stopListening() {
+
+
+            isListening = false;
+
+
+            document
+                .getElementById("mic-button")
+                .classList.remove("listening");
+
+        }
+
+
+
+        /* ====================================
+           SEND QUESTION
+        ==================================== */
+
+
+        async function sendQuestion() {
+
+
+            const input =
+                document.getElementById("question");
+
+
+            const question =
+                input.value.trim();
+
+
+            if (question === "") {
+
+                return;
+
+            }
+
+
+            addUserMessage(question);
+
+
+            input.value = "";
+
+
+            try {
+
+
+                const response =
+                    await fetch(
+                        "/ask",
+                        {
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type":
+                                    "application/json"
+                            },
+
+                            body: JSON.stringify({
+                                question: question
+                            })
+                        }
+                    );
+
+
+                const data =
+                    await response.json();
+
+
+                addBotMessage(
+                    data.answer
+                );
+
+
+                speak(
+                    data.answer
+                );
+
+
+            }
+
+
+            catch (error) {
+
+
+                console.error(error);
+
+
+                addBotMessage(
+                    "Sorry, something went wrong."
+                );
+
+            }
+
+        }
+
+
+
+        /* ====================================
+           USER MESSAGE
+        ==================================== */
+
+
+        function addUserMessage(message) {
+
+
+            const chatBox =
+                document.getElementById("chat-box");
+
+
+            const container =
+                document.createElement("div");
+
+
+            container.className =
+                "user-message";
+
+
+            const text =
+                document.createElement("div");
+
+
+            text.className =
+                "user-text";
+
+
+            text.innerText =
+                message;
+
+
+            container.appendChild(text);
+
+
+            chatBox.appendChild(container);
+
+
+            chatBox.scrollTop =
+                chatBox.scrollHeight;
+
+        }
+
+
+
+        /* ====================================
+           BOT MESSAGE
+        ==================================== */
+
+
+        function addBotMessage(message) {
+
+
+            const chatBox =
+                document.getElementById("chat-box");
+
+
+            const container =
+                document.createElement("div");
+
+
+            container.className =
+                "bot-message";
+
+
+            const icon =
+                document.createElement("div");
+
+
+            icon.className =
+                "bot-icon";
+
+
+            icon.innerText =
+                "🤖";
+
+
+            const text =
+                document.createElement("div");
+
+
+            text.className =
+                "bot-text";
+
+
+            text.innerText =
+                message;
+
+
+            container.appendChild(icon);
+
+            container.appendChild(text);
+
+
+            chatBox.appendChild(container);
+
+
+            chatBox.scrollTop =
+                chatBox.scrollHeight;
+
+        }
+
+
+
+        /* ====================================
+           VOICE RESPONSE
+        ==================================== */
+
+
+        function speak(text) {
+
+
+            if (!("speechSynthesis" in window)) {
+
+                return;
+
+            }
+
+
+            window.speechSynthesis.cancel();
+
+
+            const speech =
+                new SpeechSynthesisUtterance(text);
+
+
+            speech.lang =
+                "en-IN";
+
+
+            speech.rate =
+                0.95;
+
+
+            speech.pitch =
+                1;
+
+
+            window.speechSynthesis.speak(
+                speech
+            );
+
+        }
+
+
+
+        /* ====================================
+           QUICK QUESTIONS
+        ==================================== */
+
+
+        function quickQuestion(question) {
+
+
+            document
+                .getElementById("question")
+                .value = question;
+
+
+            sendQuestion();
+
+        }
+
+
+
+        /* ====================================
+           ENTER KEY
+        ==================================== */
+
+
+        document
+            .getElementById("question")
+            .addEventListener(
+                "keydown",
+                function(event) {
+
+                    if (event.key === "Enter") {
+
+                        sendQuestion();
+
+                    }
+
+                }
+            );
+
+
+    </script>
+
+
+</body>
+
+</html>
